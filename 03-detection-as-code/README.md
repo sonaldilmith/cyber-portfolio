@@ -79,10 +79,15 @@ Worth reading, because they are the argument for the whole approach:
 
 1. **`all of selection_*` could never fire.** The quantifier compared
    `hits >= Infinity`, which is always false — so the Android overlay rule,
-   the most important one, silently detected nothing. Every fixture for it was a
-   false negative. A reviewer eyeballing the YAML would never have spotted it.
-2. **Case-insensitive suffix matching** was initially case-sensitive on the
-   `endswith` modifier, so `app-debug.APK` was missed while `.apk` matched.
+   the most important one, silently detected nothing. Its fixtures reported
+   three false negatives. A reviewer eyeballing the YAML would never have
+   spotted it.
+2. **The tokenizer rejected a bare `*` selection pattern.** `1 of *` parsed
+   fine but the pattern was rejected as an identifier, throwing instead of
+   matching — so the quantifier was unusable for the "every selection" case.
+
+Both were found by fixtures failing, not by reading the code. That is the
+argument for the whole approach.
 
 ## Known coverage gaps (not bugs — documented limitations)
 

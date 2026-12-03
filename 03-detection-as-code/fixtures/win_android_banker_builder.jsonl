@@ -1,0 +1,6 @@
+{"event":{"logsource":{"product":"windows","category":"process_creation"},"Image":"C:\\Users\\dev\\Downloads\\BTMob.exe","CommandLine":"\"BTMob.exe\""},"expected":true,"note":"builder binary executed by name"}
+{"event":{"logsource":{"product":"windows","category":"process_creation"},"Image":"C:\\tools\\builder.exe","CommandLine":"builder.exe --inject payload.apk --out trojan.apk"},"expected":true,"note":"builder argument pair, renamed binary"}
+{"event":{"logsource":{"product":"windows","category":"process_creation"},"Image":"C:\\Windows\\System32\\notepad.exe","CommandLine":"notepad.exe C:\\notes\\btmob.exe.txt"},"expected":false,"note":"filename mentioned as an argument, not executed"}
+{"event":{"logsource":{"product":"windows","category":"process_creation"},"Image":"C:\\Windows\\System32\\cmd.exe","CommandLine":"cmd.exe /c --inject"},"expected":false,"note":"only one of the two required arguments present"}
+{"event":{"logsource":{"product":"linux","category":"process_creation"},"Image":"/tmp/BTMob.exe","CommandLine":"/tmp/BTMob.exe --inject x.apk"},"expected":false,"note":"wrong platform logsource must not fire"}
+{"event":{"logsource":{"product":"windows","category":"file_event"},"Image":"C:\\Users\\dev\\Downloads\\BTMob.exe"},"expected":false,"note":"wrong event category must not fire"}

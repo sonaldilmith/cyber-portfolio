@@ -1,0 +1,21 @@
+{
+  "name": "detection-as-code",
+  "version": "1.0.0",
+  "description": "Sigma rules with a labelled-fixture test harness and a CI quality gate.",
+  "main": "matcher.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test test/matcher.test.js",
+    "gate": "node run.js --strict",
+    "demo": "node run.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["sigma", "detection-engineering", "blue-team", "mitre-attack"],
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}

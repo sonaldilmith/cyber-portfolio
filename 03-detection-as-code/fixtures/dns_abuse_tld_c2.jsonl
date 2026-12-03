@@ -1,0 +1,6 @@
+{"event":{"logsource":{"category":"dns"},"query":"update-checker-cdn.xyz"},"expected":true,"note":"C2-style host on an abuse-prone TLD"}
+{"event":{"logsource":{"category":"dns"},"query":"telemetry.top"},"expected":true,"note":"second matching TLD"}
+{"event":{"logsource":{"category":"dns"},"query":"printer.corp"},"expected":false,"note":"internal suffix is filtered out"}
+{"event":{"logsource":{"category":"dns"},"query":"www.google.com"},"expected":false,"note":"ordinary domain"}
+{"event":{"logsource":{"category":"dns"},"query":"icon.xyz.cdn.example.com"},"expected":false,"note":"suffix is .com, not .xyz"}
+{"event":{"logsource":{"category":"proxy"},"query":"update-checker-cdn.xyz"},"expected":false,"note":"wrong logsource category must not fire"}

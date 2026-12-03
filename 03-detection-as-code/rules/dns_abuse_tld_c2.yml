@@ -1,0 +1,36 @@
+title: DNS Query To Abuse-Prone TLD For C2
+id: 6c03b8f5-1e74-4a92-b3d8-5f0a2c7e91d6
+status: experimental
+description: >
+  Flags DNS lookups landing on TLDs that appear disproportionately in
+  free-and-anonymous registration abuse for malware command-and-control.
+  This is a hunt lead, not a verdict: low volume, and expected to be noisy
+  in environments that legitimately use these TLDs.
+references:
+  - https://attack.mitre.org/techniques/T1071/004/
+author: Sonal Dilmith
+date: 2026/02/23
+tags:
+  - attack.command-and-control
+  - attack.t1071.004
+logsource:
+  category: dns
+detection:
+  selection_abuse_tld:
+    query|endswith:
+      - '.xyz'
+      - '.top'
+      - '.icu'
+      - '.tk'
+      - '.gq'
+      - '.cf'
+  filter_internal_suffix:
+    query|endswith:
+      - '.internal'
+      - '.corp'
+      - '.lan'
+  condition: selection_abuse_tld and not filter_internal_suffix
+falsepositives:
+  - Legitimate SaaS or marketing domains registered on .xyz/.top
+  - Internal naming conventions that end in a matching suffix
+level: low

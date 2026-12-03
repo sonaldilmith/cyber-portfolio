@@ -1,0 +1,32 @@
+title: Android Banker Builder Execution
+id: 5b2f8c41-7a3d-4e19-9c6b-1f4a8e2d7b90
+status: experimental
+description: >
+  Detects execution of Windows-hosted builder tooling used to produce Android
+  banking trojans. These builders assemble overlay-injection APKs for named
+  retail banking packages and are distributed as standalone .NET executables.
+references:
+  - https://attack.mitre.org/techniques/T1587/001/
+author: Sonal Dilmith
+date: 2026/02/23
+tags:
+  - attack.resource-development
+  - attack.t1587.001
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_builder_image:
+    Image|endswith:
+      - '\BTMob.exe'
+      - '\BTMOB.exe'
+      - '\CerberusBuilder.exe'
+  selection_builder_args:
+    CommandLine|contains|all:
+      - '--inject'
+      - '.apk'
+  condition: selection_builder_image or selection_builder_args
+falsepositives:
+  - Malware analysis sandboxes detonating the builder on purpose
+  - AV/research tooling that shells out with the same argument pair
+level: high

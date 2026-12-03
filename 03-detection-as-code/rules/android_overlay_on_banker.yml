@@ -1,0 +1,34 @@
+title: Overlay Window Displayed Over Banking Application
+id: 9a41c7de-3b62-4f08-8d55-6e29b1a4c073
+status: experimental
+description: >
+  Detects the defining abuse pattern of an Android banking trojan: an
+  application draws an overlay window while a financial app is in the
+  foreground, so the user types credentials into an attacker-controlled view.
+  Requires mobile EDR or MDM telemetry that reports foreground package and
+  overlay state.
+references:
+  - https://attack.mitre.org/techniques/T1417/
+author: Sonal Dilmith
+date: 2026/02/23
+tags:
+  - attack.credential-access
+  - attack.t1417
+logsource:
+  product: android
+  category: overlay
+detection:
+  selection_overlay_visible:
+    overlay_visible: true
+  selection_financial_foreground:
+    foreground_package|contains:
+      - 'bank'
+      - 'banc'
+      - 'banking'
+      - 'wallet'
+      - 'payments'
+  condition: all of selection_*
+falsepositives:
+  - Banking-app QA builds instrumented with an overlay debugger
+  - Legitimate password managers drawing a keyboard overlay over a banking app
+level: critical

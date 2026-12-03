@@ -1,0 +1,32 @@
+title: APK Download From Non-Store Host
+id: 2d7e9a04-5c81-4b3f-a06e-9d13f7c2b845
+status: experimental
+description: >
+  Detects an Android package being fetched over plain HTTP(S) from somewhere
+  other than a known application store. Sideloaded APKs pulled from random CDNs
+  are the standard delivery path for banker-trojan droppers, especially when the
+  URI is a direct .apk under a throwaway domain.
+references:
+  - https://attack.mitre.org/techniques/T1105/
+author: Sonal Dilmith
+date: 2026/02/23
+tags:
+  - attack.initial-access
+  - attack.t1105
+logsource:
+  category: proxy
+detection:
+  selection_apk:
+    cs_uri|endswith: '.apk'
+  filter_known_stores:
+    cs_host|endswith:
+      - 'play.google.com'
+      - 'dl.google.com'
+      - 'android.clients.google.com'
+      - 'f-droid.org'
+      - 'aptoide.com'
+  condition: selection_apk and not filter_known_stores
+falsepositives:
+  - Enterprise MDM or app-wrapping services that host signed APKs on corporate CDNs
+  - Developer CI artifacts pulled directly during testing
+level: medium

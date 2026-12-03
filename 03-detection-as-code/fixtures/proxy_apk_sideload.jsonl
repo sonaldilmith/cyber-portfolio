@@ -1,0 +1,6 @@
+{"event":{"logsource":{"category":"proxy"},"cs_host":"cdn-billing-update.xyz","cs_uri":"/dl/app-release.apk"},"expected":true,"note":"direct APK from throwaway host"}
+{"event":{"logsource":{"category":"proxy"},"cs_host":"play.google.com","cs_uri":"/store/apps/details?id=com.example"},"expected":false,"note":"no .apk suffix on a store URI"}
+{"event":{"logsource":{"category":"proxy"},"cs_host":"dl.google.com","cs_uri":"/android/repository/app.apk"},"expected":false,"note":"APK from a known store host is filtered"}
+{"event":{"logsource":{"category":"proxy"},"cs_host":"evil-cdn.top","cs_uri":"/landing/page.html"},"expected":false,"note":"suspicious host but not an APK fetch"}
+{"event":{"logsource":{"category":"proxy"},"cs_host":"files.acme-corp.com","cs_uri":"/app-debug.APK"},"expected":true,"note":"case-insensitive suffix match"}
+{"event":{"logsource":{"category":"dns"},"cs_host":"cdn-billing-update.xyz","cs_uri":"/x.apk"},"expected":false,"note":"wrong logsource category must not fire"}

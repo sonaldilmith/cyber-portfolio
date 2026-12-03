@@ -1,0 +1,56 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  practical-01-iocforge:
+    name: "01 iocforge (node ${{ matrix.node }})"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['18', '20', '22']
+    defaults:
+      run:
+        working-directory: 01-ioc-pipeline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Run tests
+        run: npm test
+      - name: Smoke-test the CLI end to end
+        run: |
+          node iocforge.js --in samples/report.txt --out out --format all
+          test -s out/iocs.json
+          test -s out/stix.json
+          test -s out/report.md
+          node -e "const j=require('./out/stix.json'); if(j.type!=='bundle'||!j.objects.length) process.exit(1)"
+
+  practical-03-detection-as-code:
+    name: "03 detection-as-code (node ${{ matrix.node }})"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['18', '20', '22']
+    defaults:
+      run:
+        working-directory: 03-detection-as-code
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Install dependencies
+        run: npm ci
+      - name: Run tests
+        run: npm test
+      - name: Rule quality gate
+        run: node run.js --strict

@@ -1,0 +1,7 @@
+{"event":{"logsource":{"product":"android","category":"overlay"},"overlay_visible":true,"foreground_package":"com.barclays.android.barclaysmobilebanking"},"expected":true,"note":"overlay over a real banking app"}
+{"event":{"logsource":{"product":"android","category":"overlay"},"overlay_visible":"true","foreground_package":"com.latuabancaperandroid"},"expected":true,"note":"boolean arrives as a string in some exporters"}
+{"event":{"logsource":{"product":"android","category":"overlay"},"overlay_visible":false,"foreground_package":"com.barclays.android.barclaysmobilebanking"},"expected":false,"note":"no overlay drawn"}
+{"event":{"logsource":{"product":"android","category":"overlay"},"overlay_visible":true,"foreground_package":"com.android.settings"},"expected":false,"note":"overlay over a non-financial app"}
+{"event":{"logsource":{"product":"android","category":"overlay"},"overlay_visible":true,"foreground_package":"com.mybanktracker"},"expected":true,"note":"keyword match inside a package name"}
+{"event":{"logsource":{"product":"android","category":"overlay"},"overlay_visible":true,"foreground_package":"com.ideomobile.hapoalim"},"expected":false,"note":"KNOWN GAP: real targeted bank whose package contains no keyword - tracked as a coverage gap, not a rule bug"}
+{"event":{"logsource":{"product":"windows","category":"overlay"},"overlay_visible":true,"foreground_package":"com.barclays.mobile"},"expected":false,"note":"wrong platform logsource must not fire"}

@@ -1,0 +1,21 @@
+# Incident 2026-02-23 — phishing to loader chain
+
+A user reported the following message. Delivery came from
+`billing-support@secure-invoice-portal.co.uk`, which does not match our SPF record.
+
+The embedded link pointed to hxxps://secure-invoice-portal[.]co[.]uk/track/login.php?ref=88213
+and redirected through http://193.169.255[.]14/gate/ before landing on the payload host.
+
+Second-stage host resolved to 45.155.204[.]117 and 2a02:6ea0:c9a1::1f.
+Beaconing was observed to update-checker-cdn[.]xyz every 60s with ~3% jitter.
+
+Downloaded artifact hashes:
+  SHA-256 9f2c1e7a4b8d3f6e0a5c1b9d7e2f4a8c6b3d1e9f0a7c5b2d8e4f6a1c3b9d7e50
+  SHA-1   d41d8cd98f00b204e9800998ecf8427e1b2c3d4e
+  MD5     5d41402abc4b2a76b9719d911017c592
+
+Benign noise that must NOT be reported: www.microsoft.com, fonts.googleapis.com,
+192.168.1.10, 10.0.0.5, 127.0.0.1, https://github.com/example/repo,
+and C:\Users\analyst\invoice.pdf plus payload.dll (filenames, not domains).
+
+Contact for the case: soc-tier1@ourdomain.org

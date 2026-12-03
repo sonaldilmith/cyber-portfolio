@@ -1,0 +1,20 @@
+# generated output from practical runs
+out/
+*.log
+
+# dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# never commit real indicators or client data
+*.real.txt
+samples/private/
+
+# editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,17 @@
+{
+  "name": "iocforge",
+  "version": "1.0.0",
+  "description": "Extract, normalise, defang and export indicators of compromise (JSON, Markdown, STIX 2.1).",
+  "main": "iocforge.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test test/iocforge.test.js",
+    "demo": "node iocforge.js --in samples/report.txt --out out --format all"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["ioc", "stix", "dfir", "threat-intelligence", "soc", "defang"],
+  "license": "MIT",
+  "private": true
+}
